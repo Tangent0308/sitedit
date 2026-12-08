@@ -1,0 +1,25 @@
+/* RePlan-style interaction feedback: gentle scale, soft shadow, explicit selected state. */
+:root{--motion-ease:cubic-bezier(.22,1,.36,1)}
+.button,.viewer-bar button{transition:transform .3s var(--motion-ease),box-shadow .3s ease,background-color .3s ease,color .3s ease}
+.image-button{transition:box-shadow .3s ease}
+.image-button:hover,.image-button:focus-visible{box-shadow:0 0 0 2px var(--accent-line)}
+.paper-figure .image-button:hover{box-shadow:none}
+summary:hover{color:var(--accent)}
+nav a[aria-current="location"]{color:#fff;background:var(--ink);box-shadow:var(--shadow-sm)}
+nav a[aria-current="location"]:hover{color:#fff;background:#263b58}
+@media(hover:none){
+  .button:hover,.tabs button:hover,.model-buttons button:hover,.three article:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .button:hover,.button:active,.tabs button:active,.model-buttons button:active,.viewer-controls button:active,.viewer-controls button:hover,.viewer-bar button:active,.viewer-bar button:hover,.brand:hover .brand-mark{transform:none!important}
+}
+@media(forced-colors:active){
+  .button,.tabs button,.model-buttons button,.viewer-bar button,.viewer-controls button{border:1px solid ButtonText}
+  .tabs button[aria-selected=true],.model-buttons button[aria-pressed=true],nav a[aria-current="location"]{border:2px solid Highlight}
+  button:disabled{color:GrayText;border-color:GrayText}
+  :focus-visible{outline:3px solid Highlight}
+  h1{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText}
+}
+@media print{*,*::before,*::after{animation:none!important;transition:none!important}}

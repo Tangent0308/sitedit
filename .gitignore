@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+.env
+.env.*
+node_modules/
+.verify/
+.web/
+web-application.json
+AGENTS.md

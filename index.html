@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<!-- Adapted from Academic Project Page Template by Eliahu Horwitz (CC BY-SA 4.0). SITEdit layout, styling and interactions substantially modified. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="SITEdit binds spatial selections to target-specific instructions for fine-grained multi-target image editing.">
+<link rel="canonical" href="https://tangent0308.github.io/sitedit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SITEdit">
+<meta property="og:title" content="SITEdit — Interactive Fine-Grained Multi-Target Image Editing">
+<meta property="og:description" content="SITEdit binds spatial selections to target-specific instructions for fine-grained multi-target image editing.">
+<meta property="og:url" content="https://tangent0308.github.io/sitedit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SITEdit — Interactive Fine-Grained Multi-Target Image Editing">
+<meta name="twitter:description" content="SITEdit binds spatial selections to target-specific instructions for fine-grained multi-target image editing.">
+<title>SITEdit — Interactive Fine-Grained Multi-Target Image Editing</title>
+<link rel="icon" type="image/svg+xml" href="assets/sitedit-mark.svg"><link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="hero-animation.css"><link rel="stylesheet" href="selection-motion.css"><link rel="stylesheet" href="radar.css"><script defer src="app.js"></script><script defer src="motion.js"></script><script defer src="vendor/anime.min.js"></script><script defer src="hero-animation.js"></script><script defer src="selection-motion.js"></script><script defer src="benchmark.js"></script><script defer src="experiments.js"></script><script defer src="radar.js"></script>
+</head>
+<body>
+<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="space-mark" viewBox="0 0 32 32"><path d="M10 4H6a2 2 0 0 0-2 2v4m18-6h4a2 2 0 0 1 2 2v4M4 22v4a2 2 0 0 0 2 2h4m12 0h4a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 10h-8a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6h-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="23" cy="10" r="2" fill="currentColor"/></symbol></defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-wrap"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#space-mark"/></svg></span>SITEdit</a><nav aria-label="Main navigation"><a href="#main">Home</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#benchmark">IF-Bench</a><a href="#dataset">Dataset</a><a href="#experiments">Experiments</a></nav></div></header>
+<main id="main">
+<section class="hero wrap">
+<p class="eyebrow hero-eyebrow"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#space-mark"/></svg><span>INTERACTIVE · FINE-GRAINED · MULTI-TARGET</span></p>
+<h1><span>SITEdit:</span> Towards Interactive Fine-grained Multi-target Editing via Space Tokens</h1>
+<div class="paper-authors" aria-label="SITEdit authors">
+<span class="author">Yue Tan<sup>1</sup></span>
+<span class="author">Haobo Yuan<sup>2</sup></span>
+<span class="author">Qingyu Shi<sup>1</sup></span>
+<span class="author">Tian Ye<sup>3</sup></span>
+<span class="author">Yuyang Zhang<sup>1</sup></span>
+<span class="author">Jiacong Wang<sup>4</sup></span>
+<span class="author">Kangqiao Xu<sup>5</sup></span>
+<span class="author">Kai Wang<sup>6</sup></span>
+<span class="author">Liangcai Gao<sup>1</sup></span>
+<span class="author">Xiangtai Li<sup>7</sup></span>
+</div>
+<div class="affiliations" aria-label="Author affiliations">
+<span><sup>1</sup>Peking University</span>
+<span><sup>2</sup>University of California, Merced</span>
+<span><sup>3</sup>NVIDIA</span>
+<span><sup>4</sup>University of the Chinese Academy of Sciences</span>
+<span><sup>5</sup>Johns Hopkins University</span>
+<span><sup>6</sup>National University of Singapore</span>
+<span><sup>7</sup>ByteDance Inc.</span>
+</div>
+<div class="hero-actions" aria-label="SITEdit resources">
+<button type="button" class="button resource-button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span>Download PDF</span></button>
+<button type="button" class="button resource-button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>Paper</span></button>
+<button type="button" class="button resource-button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20"/></svg><span>Code</span></button>
+<button type="button" class="button resource-button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5zm-9 5v9l9 5 9-5V8M12 13v9"/></svg><span>Model</span></button>
+<button type="button" class="button resource-button" disabled aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg><span>Benchmark &amp; Dataset</span></button>
+</div>
+<div class="hero-media instruction-teaser" id="hero-teaser" data-stage="input">
+<aside class="teaser-sidebar" aria-label="Editing stages">
+<div class="teaser-sidebar-title"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#space-mark"/></svg><h3>SITEdit</h3></div>
+<div class="teaser-stages">
+<button type="button" class="teaser-step" data-teaser-step="input" aria-current="step"><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m21 15-5-5L6 21"/></svg></span><span><strong>Original Input</strong></span></button>
+<button type="button" class="teaser-step" data-teaser-step="selection" disabled><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 12h10m-5-5v10"/></svg></span><span><strong>Spatial Selection</strong></span></button>
+<button type="button" class="teaser-step" data-teaser-step="result" disabled><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3ZM20 3v4m-2-2h4"/></svg></span><span><strong>Edited Result</strong></span></button>
+</div>
+<div class="teaser-sidebar-footer" hidden><span class="sidebar-status-dot" aria-hidden="true"></span><span id="teaser-sidebar-status"></span></div>
+</aside>
+<div class="teaser-workspace">
+<figure class="teaser-scene">
+<button type="button" class="image-button teaser-image" id="teaser-image" data-image="assets/hero-original.svg" data-caption="Original market scene before the joint request">
+<img class="teaser-original" src="assets/hero-original.svg" alt="Original market scene for the composite editing instruction" width="1896" height="830" fetchpriority="high">
+<svg class="teaser-selections" viewBox="26 100 684 299.43037974683546" preserveAspectRatio="none" aria-hidden="true">
+<g class="teaser-selection" data-unit-overlay="1" data-shape="mask">
+<path class="sel-halo" d="M 107.17 284.71 C 108.61 280.74 112.94 278.58 116.91 278.94 C 122.32 278.22 126.29 281.46 127.01 285.79 C 127.37 287.96 125.57 289.40 122.68 290.84 L 116.55 293.37 C 113.30 294.09 111.14 295.53 109.70 294.45 C 107.53 292.28 106.09 287.96 107.17 284.71 Z " stroke="#FFF" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="sel-fill" d="M 107.17 284.71 C 108.61 280.74 112.94 278.58 116.91 278.94 C 122.32 278.22 126.29 281.46 127.01 285.79 C 127.37 287.96 125.57 289.40 122.68 290.84 L 116.55 293.37 C 113.30 294.09 111.14 295.53 109.70 294.45 C 107.53 292.28 106.09 287.96 107.17 284.71 Z " fill="#80C458" fill-opacity=".22" stroke="none"/>
+<path class="sel-line" d="M 107.17 284.71 C 108.61 280.74 112.94 278.58 116.91 278.94 C 122.32 278.22 126.29 281.46 127.01 285.79 C 127.37 287.96 125.57 289.40 122.68 290.84 L 116.55 293.37 C 113.30 294.09 111.14 295.53 109.70 294.45 C 107.53 292.28 106.09 287.96 107.17 284.71 Z " stroke="#80C458" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="sel-badge" transform="translate(95.5506329113924 247.79113924050637)"><rect x="6" y="3.5" width="28" height="22" rx="4"/><text x="20" y="14.5" dy=".35em">U1</text></g>
+</g>
+<g class="teaser-selection" data-unit-overlay="2" data-shape="stroke">
+<path class="sel-line" d="M 301.98,308.16 L 303.06,312.13 L 300.54,317.18 L 305.59,320.78 L 300.18,325.47 L 305.95,329.80 L 300.90,334.85 L 305.23,337.74" stroke="#35A6BB" stroke-width="3.968354430379758" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".63"/>
+<g class="sel-badge" transform="translate(282.4240506329114 285.6708860759494)"><rect x="6" y="3.5" width="28" height="22" rx="4"/><text x="20" y="14.5" dy=".35em">U2</text></g>
+</g>
+<g class="teaser-selection" data-unit-overlay="3" data-shape="box">
+<rect class="sel-halo" x="458.9113924050633" y="280.74050632911394" width="20.20253164556965" height="19.481012658227826" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+<rect class="sel-line" x="458.9113924050633" y="280.74050632911394" width="20.20253164556965" height="19.481012658227826" fill="none" stroke="#EC008C" stroke-width="2"/>
+<g class="sel-badge" transform="translate(447.6518987341772 252.12025316455697)"><rect x="6" y="3.5" width="28" height="22" rx="4"/><text x="20" y="14.5" dy=".35em">U3</text></g>
+</g>
+<g class="teaser-selection" data-unit-overlay="4" data-shape="point">
+<circle class="sel-point-halo" cx="595.6392405063291" cy="271.0" r="6" fill="#FFFFFF" stroke="none"/>
+<circle class="sel-point" cx="595.6392405063291" cy="271.0" r="3.7" fill="#D99A37" stroke="none"/>
+<circle class="sel-ripple" cx="595.6392405063291" cy="271.0" r="3.7"/>
+<g class="sel-badge" transform="translate(574.6392405063291 233.0)"><rect x="6" y="3.5" width="28" height="22" rx="4"/><text x="20" y="14.5" dy=".35em">U4</text></g>
+</g>
+</svg>
+<svg class="candidate-scene-overlay" id="candidate-scene-overlay" viewBox="0 0 1896 830" aria-hidden="true" hidden>
+<g data-scene-candidate="1"><rect class="candidate-outline" x="207" y="479" width="86" height="86" rx="5"/><g class="candidate-scene-label" transform="translate(207 436)"><rect width="64" height="34" rx="7"/><text x="32" y="23" text-anchor="middle">C1</text></g></g>
+<g data-scene-candidate="2"><rect class="candidate-outline" x="412" y="453" width="86" height="86" rx="5"/><g class="candidate-scene-label" transform="translate(412 410)"><rect width="64" height="34" rx="7"/><text x="32" y="23" text-anchor="middle">C2</text></g></g>
+</svg>
+<span class="text-locate-sweep" id="text-locate-sweep" aria-hidden="true" hidden></span>
+<span class="region-result" id="region-result" aria-hidden="true" hidden><img id="scene-result" src="assets/u1-after.svg" alt="" width="151" height="121"><svg class="region-noise" id="scene-noise" viewBox="0 0 151 121" preserveAspectRatio="none"><defs><filter id="scene-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="13"/><feColorMatrix type="matrix" values="1.6 0 0 0 -.3 0 1.6 0 0 -.3 0 0 1.6 0 -.3 0 0 0 0 1"/></filter></defs><rect width="151" height="121" fill="#a1a1aa" filter="url(#scene-grain)"/></svg></span>
+</button>
+<figcaption class="teaser-caption"><span class="scene-stage-chip"><span class="dot blue" aria-hidden="true"></span><span id="teaser-stage-label">Original image</span></span><button type="button" class="teaser-reset" id="teaser-reset" hidden>Clear selection</button></figcaption>
+<div class="scene-callout" id="scene-callout" aria-live="polite" hidden><span id="scene-callout-id">U1</span><p id="scene-callout-text"></p></div>
+<span class="scene-complete" id="scene-complete" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Edit Complete</span>
+</figure>
+<div class="joint-request">
+<h3 class="sr-only" id="joint-instruction-label">Composite instruction</h3>
+<div class="joint-instruction" role="group" aria-labelledby="joint-instruction-label">
+<span class="instruction-quote open" aria-hidden="true">“</span>
+<div class="subedit-list">
+<button type="button" data-subedit="1" aria-pressed="false" aria-expanded="false" aria-controls="subedit-panel"><span class="subedit-id">U1</span><span class="subedit-text">Recolor a <span class="ref-arg">mirror cover</span> blue</span></button>
+<button type="button" data-subedit="2" aria-pressed="false" aria-expanded="false" aria-controls="subedit-panel"><span class="subedit-id">U2</span><span class="subedit-text">remove <span class="no-ref-arg">this</span> <span class="ref-arg">bottle</span></span></button>
+<button type="button" data-subedit="3" aria-pressed="false" aria-expanded="false" aria-controls="subedit-panel"><span class="subedit-id">U3</span><span class="subedit-text">change 18 to 12</span></button>
+<button type="button" data-subedit="4" aria-pressed="false" aria-expanded="false" aria-controls="subedit-panel"><span class="subedit-id">U4</span><span class="subedit-text"><span class="conjoin">and </span>add a sunflower patch <span class="no-ref-arg">here</span></span></button>
+</div>
+</div>
+<p class="sr-only" id="subedit-status" aria-live="polite"></p>
+</div>
+<div class="subedit-panel" id="subedit-panel" role="region" aria-labelledby="subedit-title" hidden>
+<div class="subedit-description">
+<div class="subedit-heading"><span class="subedit-badge" id="subedit-badge">U1</span><h3 id="subedit-title">Mirror cover</h3></div>
+<p class="subedit-requirement" id="subedit-requirement">Recolor a mirror cover blue.</p>
+
+<ol class="candidate-process" id="candidate-process" aria-label="Text-based region selection" hidden><li data-process-step="text">Text</li><li data-process-step="candidates">Candidates</li><li data-process-step="selection">Selection</li><li data-process-step="result">Result</li></ol>
+<p class="sr-only" id="candidate-status" aria-live="polite" hidden></p>
+
+<div class="denoise-progress" id="denoise-progress" role="progressbar" aria-label="Edit animation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span id="denoise-progress-fill"></span></div>
+</div>
+<div class="text-candidates" id="text-candidates" role="group" aria-label="Candidate mirror covers" hidden>
+<article class="text-candidate" data-candidate-card="1"><div class="candidate-card-heading"><strong>C1</strong><span>Mirror cover</span></div><button type="button" class="image-button" data-image="assets/u1-candidate-1.svg" data-caption="C1: first mirror-cover candidate from the original image"><img src="assets/u1-candidate-1.svg" alt="C1 mirror-cover candidate" width="86" height="86"></button><button type="button" class="button candidate-choice" data-candidate-choice="1" aria-pressed="false">Select C1</button></article>
+<article class="text-candidate" data-candidate-card="2"><div class="candidate-card-heading"><strong>C2</strong><span>Mirror cover</span></div><button type="button" class="image-button" data-image="assets/u1-candidate-2.svg" data-caption="C2: second mirror-cover candidate from the original image"><img src="assets/u1-candidate-2.svg" alt="C2 mirror-cover candidate" width="86" height="86"></button><button type="button" class="button candidate-choice" data-candidate-choice="2" aria-pressed="false">Inspect C2</button></article>
+</div>
+<div class="subedit-images" id="subedit-images">
+<figure><figcaption id="subedit-region-label">SELECTED REGION</figcaption><button type="button" class="image-button region-detail" id="subedit-before-button" data-image="assets/u1-before.svg" data-caption="U1 selected region: original mirror cover"><img id="subedit-before" alt="Selected region before editing" width="151" height="121"><svg class="region-selection" id="region-selection" viewBox="0 0 151 121" preserveAspectRatio="none" aria-hidden="true"><path id="region-sel-mask" class="region-sel-mask" hidden/><path id="region-sel-line" class="region-sel-line" hidden/><rect id="region-sel-box" class="region-sel-box" width="1" height="1" hidden/><circle id="region-sel-point" class="region-sel-point" r="2.6" hidden/><circle id="region-sel-ripple" class="region-sel-ripple" r="2.6" hidden/></svg><span class="detail-result" id="detail-result" aria-hidden="true" hidden><img id="detail-after" src="assets/u1-after.svg" alt="" width="151" height="121"><svg class="region-noise" id="detail-noise" viewBox="0 0 151 121" preserveAspectRatio="none"><defs><filter id="detail-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="13"/><feColorMatrix type="matrix" values="1.6 0 0 0 -.3 0 1.6 0 0 -.3 0 0 1.6 0 -.3 0 0 0 0 1"/></filter></defs><rect width="151" height="121" fill="#a1a1aa" filter="url(#detail-grain)"/></svg></span></button></figure>
+</div>
+</div>
+</div>
+</div>
+<figure class="paper-figure"><button class="image-button" data-image="assets/teaser.svg" data-caption="SITEdit teaser: interactive inputs, joint output, local comparisons and benchmark radar"><img src="assets/teaser.svg" alt="SITEdit teaser with interactive inputs, joint output, local comparisons and benchmark radar" loading="lazy"></button></figure>
+</section>
+<section id="overview" class="wrap section">
+<p class="eyebrow">01 / OVERVIEW</p><h2>What SITEdit does</h2><p class="intro-text">Instruction-bound spatial conditions for joint multi-target editing</p>
+<div class="abstract prose"><p>Fine-grained image editing requires more than knowing what to change: each instruction must stay attached to the right region. SITEdit combines points, boxes, masks, and language into instruction-bound spatial conditions, enabling multiple targets to be edited in a single joint request.</p><p>Space Tokens and a shared Grounding and Encoding Model (GEM) establish region–instruction correspondence. Read–Edit training teaches the diffusion transformer to use that correspondence. SITEdit-462K supplies region-aware training data, while IF-Bench evaluates complete multi-target requests.</p></div>
+<div class="three"><article><div class="card-meta"><svg class="concept-icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#space-mark"/></svg><span class="number">01</span></div><h3>Bind regions to instructions</h3><p>Space Tokens + shared GEM unify heterogeneous selections while preserving each target’s own edit intent.</p></article><article><div class="card-meta"><svg class="concept-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h9a2 2 0 0 1 2 2v18a4 4 0 0 0-4-3H5V7Zm22 0h-9a2 2 0 0 0-2 2v18a4 4 0 0 1 4-3h7V7ZM9 12h3m-3 5h3m8-5h3m-3 5h3"/></svg><span class="number">02</span></div><h3>Read before editing</h3><p>Read–Edit training prioritizes spatial alignment, then emphasizes editing while retaining identification supervision.</p></article><article><div class="card-meta"><svg class="concept-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/><path d="m19 23 3 3 6-7"/></svg><span class="number">03</span></div><h3>Evaluate the whole request</h3><p>Region-aware data and JointPass evaluation make multi-target adherence explicit, rather than highlighting only a successful crop.</p></article></div>
+<div id="results" class="overview-examples" aria-labelledby="overview-examples-title">
+<h3 id="overview-examples-title">Small regions. Distinct intentions.</h3><p class="intro-text">Qualitative comparisons across fine-grained targets and mixed spatial inputs</p>
+<div class="tabs" role="tablist" aria-label="Editing capabilities"><button role="tab" id="tab-3" aria-controls="case-panel" aria-selected="true" data-case="3"><span class="tab-label">Mixed Inputs</span></button><button role="tab" id="tab-0" aria-controls="case-panel" aria-selected="false" data-case="0" tabindex="-1"><span class="tab-label">Part-level Editing</span></button><button role="tab" id="tab-1" aria-controls="case-panel" aria-selected="false" data-case="1" tabindex="-1"><span class="tab-label">Similar Instances</span></button><button role="tab" id="tab-2" aria-controls="case-panel" aria-selected="false" data-case="2" tabindex="-1"><span class="tab-label">Point Selection without Target Names</span></button></div>
+<div id="case-panel" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+<div class="case-toolbar"><h3 id="case-title">Mixed spatial inputs in one request</h3><div class="case-actions"><button id="previous-case" class="button" aria-label="Previous example">← Previous</button><button id="next-case" class="button" aria-label="Next example">Next →</button></div></div>
+<div class="compare-grid"><figure><figcaption>INPUT</figcaption><button class="image-button" id="input-case-button"><img id="input-case" src="assets/case-3-model-0.svg" alt="Mixed spatial input and original local details" loading="lazy"></button></figure><figure class="ours"><figcaption>SITEDIT · OURS</figcaption><button class="image-button" id="ours-case-button"><img id="ours-case" src="assets/case-3-model-5.svg" alt="SITEdit mixed-input output and original details" loading="lazy"></button></figure></div>
+<div class="instructions" id="instructions" aria-live="polite"><p><b>U1</b>Front door: add a blue accessibility decal.</p><p><b>U2</b>Make the selected region yellow.</p><p><b>U3</b>Remove the lower-left yellow line.</p></div>
+<div class="baseline-block"><div class="model-label"><span id="model-label" class="sr-only">Baseline model</span><div class="model-buttons" role="group" aria-labelledby="model-label"><button type="button" data-model="1" aria-pressed="true">Qwen-Image-2.1</button><button type="button" data-model="2" aria-pressed="false">FLUX.3 Klein</button><button type="button" data-model="3" aria-pressed="false">RePlan</button><button type="button" data-model="4" aria-pressed="false">MIRAGE</button></div></div><div class="compare-grid baseline-grid"><figure><figcaption id="baseline-label">QWEN-IMAGE-2.1</figcaption><button class="image-button" id="baseline-case-button"><img id="baseline-case" src="assets/case-3-model-1.svg" alt="Qwen-Image-2.1 output of the same mixed-input case" loading="lazy"></button></figure><figure class="ours"><figcaption>SITEDIT · OURS</figcaption><button class="image-button" id="baseline-ours-button"><img id="baseline-ours" src="assets/case-3-model-5.svg" alt="SITEdit output of the same mixed-input case for direct baseline comparison" loading="lazy"></button></figure></div></div>
+</div>
+<figure class="paper-figure"><button class="image-button" data-image="assets/ifbench_additional_cases.svg" data-caption="IF-Bench comparison figure with model identities, full scenes and selected local details"><img src="assets/ifbench_additional_cases.svg" alt="Original IF-Bench comparison figure with all four source examples, model names and instructions" loading="lazy"></button></figure>
+</div>
+</section>
+<section id="method" class="tint"><div class="wrap section">
+<p class="eyebrow">02 / HOW IT WORKS</p><h2>Learn to read the region.<br>Then learn to edit it.</h2><p class="intro-text">Region–instruction alignment through Space Tokens and Read–Edit training</p>
+<figure class="paper-figure"><button class="image-button" data-image="assets/framework.svg" data-caption="Original SITEdit framework: shared GEM, Space Tokens, spatial conditioning and training objectives"><img src="assets/framework.svg" alt="Original SITEdit framework showing GEM, Space Tokens, DiT and training objectives" loading="lazy"></button></figure>
+<div class="three"><article><h3>Space Tokens + GEM</h3><p>Represent selected regions and encode them together with their associated sub-instructions.</p></article><article><h3>Read → Edit</h3><p>Prioritize target identification, then emphasize editing while retaining supervision for spatial alignment.</p></article><article><h3>Spatial supervision</h3><p>Train the editor to use spatial conditions and distinguish requested changes from surrounding content.</p></article></div>
+<div class="method-figures"><figure class="paper-figure"><button class="image-button" data-image="assets/framework-workflow.svg" data-caption="Framework panel (a): the complete SITEdit workflow, original labels preserved"><img src="assets/framework-workflow.svg" alt="Panel (a): full SITEdit workflow, including source inputs, shared GEM, Space Tokens, DiT and output" loading="lazy"></button></figure><div class="method-panels"><figure class="paper-figure"><button class="image-button" data-image="assets/framework-attention.svg" data-caption="Framework panel (b): Read–write attention supervision"><img src="assets/framework-attention.svg" alt="Panel (b): Read and Write attention logits, supervision masks and weighted BCE" loading="lazy"></button></figure><figure class="paper-figure"><button class="image-button" data-image="assets/framework-loss.svg" data-caption="Framework panel (c): Spatially weighted flow matching"><img src="assets/framework-loss.svg" alt="Panel (c): region, full-image and neighbor flow-matching objectives" loading="lazy"></button></figure></div></div>
+<figure class="paper-figure"><button class="image-button" data-image="assets/target_identification.svg" data-caption="Target-identification training comparison and attention maps"><img src="assets/target_identification.svg" alt="Original comparison of target identification training and attention maps" loading="lazy"></button></figure>
+</div></section>
+<section id="benchmark" class="wrap section">
+<p class="eyebrow">03 / IF-BENCH</p>
+<h2>Multiple fine-grained targets.<br>Various ways to specify.</h2>
+<p class="intro-text">Matched multi-target requests across language and spatial inputs</p>
+<div class="bench-facts">
+<div><strong>1,084</strong><span>source images</span></div>
+<div><strong>3,872</strong><span>editing units</span></div>
+<div><strong>68.4<span>%</span></strong><span>selections below 1% area</span></div>
+<div><strong>62.9<span>%</span></strong><span>requests with 4–5 targets</span></div>
+</div>
+<div class="bench-block">
+<div class="bench-heading"><div><p class="eyebrow">CONTROLLED INTERACTIONS</p><h3>Five settings, ten sub-settings</h3></div></div>
+<div class="setting-grid">
+<article><span class="setting-id">S1</span><h4>Language only</h4><p>Target descriptions without spatial cues.</p><div class="setting-inputs"><span>Text</span></div></article>
+<article><span class="setting-id">S2</span><h4>Text-driven</h4><p>Target descriptions paired with a spatial cue.</p><div class="setting-inputs"><span>Point</span><span>Box</span><span>Mask</span></div></article>
+<article><span class="setting-id">S3</span><h4>Region-driven</h4><p>Spatial cues without target descriptions.</p><div class="setting-inputs"><span>Point</span><span>Box</span><span>Mask</span></div></article>
+<article><span class="setting-id">S4</span><h4>Mixed spatial forms</h4><p>Multiple cue types within the same request.</p><div class="setting-inputs"><span>With descriptions</span><span>No descriptions</span></div></article>
+<article><span class="setting-id">S5</span><h4>Mixed input types</h4><p>Language-only units combined with spatial inputs.</p><div class="setting-inputs"><span>Mixed</span></div></article>
+</div>
+<figure class="paper-figure"><button type="button" class="image-button" data-image="assets/ifbench_overview.svg" data-caption="IF-Bench: matched interaction settings and dataset statistics"><img src="assets/ifbench_overview.svg" alt="IF-Bench five interaction settings and distributions of target count, selection area and editing operation" loading="lazy"></button></figure>
+</div>
+<div class="bench-block">
+<div class="bench-heading"><div><p class="eyebrow">EVALUATION</p><h3>Individual success is not joint completion.</h3></div></div>
+<div class="bench-protocol-grid"><article><span class="protocol-symbol">UP</span><h4>UnitPass</h4><p>Fraction of editing units passing all three checks:</p><ul><li>Edit correctness</li><li>Local content preservation</li><li>Visual quality</li></ul></article><article><span class="protocol-symbol">JP</span><h4>JointPass</h4><p>Fraction of complete requests where:</p><ul><li>Every editing unit passes</li><li>Whole-image preservation passes</li><li>Whole-image quality passes</li></ul></article><article class="judge-card"><span class="protocol-symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#space-mark"/></svg></span><h4>One common judge</h4><p>Qwen3.8-Flash-Next-FP8 evaluates all methods. Mean UP and JP each average the ten sub-settings equally.</p><p>JP is the primary metric: one failed unit prevents the whole request from passing.</p></article></div>
+<details class="bench-details"><summary>Construction and quality control<span aria-hidden="true">+</span></summary><div><p>Requests use DenseWorld-1M source images and region annotations, with compatible edits on distinct objects. Two reviewers independently check instructions and masks, then jointly resolve disagreements.</p><p>Paired instructions include or omit target descriptions. Points, boxes, and masks are derived from the same reviewed selections. Source images are deduplicated and checked for overlap with SITEdit-462K.</p></div></details>
+</div>
+</section>
+<section id="dataset" class="tint"><div class="wrap section">
+<p class="eyebrow">04 / SITEDIT-462K</p><h2>Data with regions, not just image pairs.</h2><p class="intro-text">Paired images with target-specific instructions and spatial annotations</p>
+<div class="metrics data-metrics"><div><strong>384,533</strong><p>image-editing records</p></div><div><strong>462,273</strong><p>editing units</p></div></div>
+<figure class="paper-figure"><button class="image-button" data-image="assets/data_pipeline.svg" data-caption="Original SITEdit-462K construction pipelines and quality control"><img src="assets/data_pipeline.svg" alt="Original SITEdit-462K data construction and validation pipeline" loading="lazy"></button></figure>
+<figure class="paper-figure"><button class="image-button" data-image="assets/dataset_examples.svg" data-caption="SITEdit-462K training records; Target means the dataset reference target"><img src="assets/dataset_examples.svg" alt="Dataset examples showing source selections and reference target images" loading="lazy"></button></figure>
+</div></section>
+<section id="experiments" class="wrap section">
+<p class="eyebrow">05 / EXPERIMENTS</p><h2>Experiments</h2><p class="intro-text">Quantitative evaluation on IF-Bench and public editing benchmarks</p>
+<div class="bench-block">
+<div class="bench-heading"><div><p class="eyebrow">QUANTITATIVE RESULTS</p><h3>IF-Bench Leaderboard</h3></div></div>
+<div class="leaderboard-overview radar-overview">
+<figure class="radar-figure">
+<div class="radar-topline"><span>JointPass (%)</span></div>
+<button type="button" class="radar-open" id="radar-open" aria-label="View full-screen IF-Bench radar"><span id="ifbench-radar"></span></button>
+<div id="radar-legend" class="radar-legend" role="group" aria-label="Select model for radar and scores"></div>
+</figure>
+<article class="model-score" id="leaderboard-score" style="--score-color:#e64b3c" aria-labelledby="score-name">
+<div class="score-identity"><span class="score-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><use href="#space-mark"/></svg></span><span class="score-rank" id="score-rank">Rank 1 of 9</span></div>
+<div class="score-model"><span id="score-dot" class="score-dot" aria-hidden="true"></span><h4 id="score-name">SITEdit-2.1</h4></div>
+<div class="score-primary"><span class="score-label">Mean JointPass</span><div class="score-value"><strong id="score-jp">49.9</strong><span>%</span></div></div>
+<div class="score-secondary"><div><span class="score-label">Mean UnitPass</span><strong id="score-up">80.4%</strong></div><div class="score-track" aria-hidden="true"><span id="score-up-bar"></span></div></div>
+<p class="score-delta" id="score-delta">JP +20.5 pp over Qwen-Image-2.1</p>
+</article>
+</div>
+<div class="bench-table-shell leaderboard-shell">
+<div class="bench-table-toolbar"><div><span class="table-title">Ranked by mean JointPass</span><p id="bench-note" class="sr-only">Ranked by mean JP over the ten equally weighted sub-settings. UP is a secondary metric. All ranks remain fixed when viewing setting-specific JP scores.</p></div><div id="bench-tabs" class="bench-tabs" role="tablist" aria-label="Result setting"></div></div>
+<div id="bench-panel" role="tabpanel" aria-label="IF-Bench leaderboard" tabindex="0"><table id="bench-table" class="bench-table leaderboard-table" aria-describedby="bench-note"><thead><tr><th scope="col">Rank</th><th scope="col">Model</th><th scope="col">JP ↑</th><th scope="col">UP ↑</th></tr></thead><tbody><tr class="ours-row"><td>1</td><th scope="row">SITEdit-2.1</th><td>49.9</td><td>80.4</td></tr></tbody></table></div>
+</div>
+<div class="bench-pair-gains"><p><strong>SITEdit-2511</strong><span>Qwen-Image-Edit-2511</span><b>10.1 → 30.4<span> JP · +20.3 pp</span></b></p><p><strong>SITEdit-2.1</strong><span>Qwen-Image-2.1</span><b>29.4 → 49.9<span> JP · +20.5 pp</span></b></p></div>
+</div>
+<div class="bench-block">
+<div class="bench-heading"><div><p class="eyebrow">PUBLIC BENCHMARKS</p><h3>Instruction-based editing beyond IF-Bench</h3></div></div>
+<div class="exp-result-shell">
+<div class="exp-result-nav" id="external-tabs" role="tablist" aria-label="Public benchmark">
+<button type="button" role="tab" id="external-tab-mira" aria-controls="external-panel" aria-selected="true" data-external="mira">MIRA-Bench</button>
+<button type="button" role="tab" id="external-tab-magicbrush" aria-controls="external-panel" aria-selected="false" data-external="magicbrush" tabindex="-1">MagicBrush</button>
+<button type="button" role="tab" id="external-tab-compbench" aria-controls="external-panel" aria-selected="false" data-external="compbench" tabindex="-1">CompBench</button>
+</div>
+<div id="external-panel" role="tabpanel" aria-labelledby="external-tab-mira" tabindex="0">
+<div class="exp-result-controls"><h4 id="external-scope">Joint multi-instruction editing</h4><div class="exp-filter-controls"><label id="external-task-label" hidden>Task<select id="external-task"></select></label><label id="external-metric-label" hidden>Metrics<select id="external-metric"></select></label></div></div>
+<table class="exp-table exp-public-table" id="external-table" aria-describedby="external-description"></table>
+<p class="exp-result-takeaway" id="external-description"></p>
+</div>
+</div>
+<details class="bench-details"><summary>Inputs, metrics, and evaluation protocols<span aria-hidden="true">+</span></summary><div>
+<p><strong>Shared inputs.</strong> All editors receive only the public source image and text instruction. References, evaluation target descriptions and scoring masks are used only for scoring. SITEdit-2.1 uses its IF-Bench checkpoint with GEM-predicted Space Tokens, 40 denoising steps and guidance 2; baselines retain their native inference settings.</p>
+<p><strong>MIRA-Bench.</strong> 200 images, each with five instructions issued jointly. GPT-5.4 scores requested-change fulfillment (PF), preservation of unedited attributes within target regions (Cons), and whole-image quality (PQ) on a rescaled 0–10 scale.</p>
+<p><strong>MagicBrush.</strong> 1,053 requests across 535 sessions are evaluated independently from the dataset-provided source for each turn. L1 and L2 measure RGB error; CLIP-I and DINO compare outputs with reference images; CLIP-T compares outputs with official target text. IP2P-MB is the official InstructPix2Pix checkpoint fine-tuned on MagicBrush.</p>
+<p><strong>CompBench.</strong> 3,285 objective-scoring requests, including 288 two-turn sequences. Turn 2 uses each model’s own Turn 1 output. LC-T and LC-I assess edited-region text and reference similarity; PSNR (dB), SSIM and LPIPS assess background preservation. Each task group equally averages its constituent subtask means. This comparison is between SITEdit-2.1 and its Qwen-Image-2.1 backbone.</p>
+</div></details>
+</div>
+<div class="bench-block">
+<div class="bench-heading"><div><p class="eyebrow">ABLATIONS</p><h3>Ablation studies</h3></div></div>
+<div class="exp-cards">
+<article class="exp-card">
+<div class="exp-card-head"><strong>Space Tokens</strong></div>
+<table class="exp-table"><thead><tr><th scope="col">Variant</th><th scope="col">UP ↑<br>(%)</th><th scope="col">JP ↑<br>(%)</th></tr></thead><tbody>
+<tr class="ours-row"><th scope="row">Final</th><td>86.4</td><td>60.5</td></tr>
+<tr><th scope="row">w/o Space Tokens</th><td>73.0</td><td>38.0<span class="delta">(−22.5)</span></td></tr>
+</tbody></table>
+</article>
+<article class="exp-card">
+<div class="exp-card-head"><strong>Space Token Guidance</strong></div>
+<table class="exp-table"><thead><tr><th scope="col">Variant</th><th scope="col">UP ↑<br>(%)</th><th scope="col">JP ↑<br>(%)</th></tr></thead><tbody>
+<tr class="ours-row"><th scope="row">Final</th><td>82.7</td><td>54.3</td></tr>
+<tr><th scope="row">w/o guidance</th><td>79.1</td><td>48.0<span class="delta">(−6.3)</span></td></tr>
+</tbody></table>
+</article>
+<article class="exp-card">
+<div class="exp-card-head"><strong>Training design</strong></div>
+<table class="exp-table"><thead><tr><th scope="col">Variant</th><th scope="col">UP ↑<br>(%)</th><th scope="col">JP ↑<br>(%)</th></tr></thead><tbody>
+<tr class="ours-row"><th scope="row">Full recipe</th><td>69.6</td><td>34.5</td></tr>
+<tr><th scope="row">w/o target identification</th><td>66.9</td><td>28.4<span class="delta">(−6.1)</span></td></tr>
+<tr><th scope="row">w/o CodeInjector</th><td>64.4</td><td>26.4<span class="delta">(−8.1)</span></td></tr>
+<tr><th scope="row">Global flow matching only</th><td>60.1</td><td>22.8<span class="delta">(−11.8)</span></td></tr>
+<tr><th scope="row">Single-target records only</th><td>63.6</td><td>26.0<span class="delta">(−8.5)</span></td></tr>
+</tbody></table>
+</article>
+<article class="exp-card">
+<div class="exp-card-head"><strong>Training data scale</strong></div>
+<table class="exp-table"><thead><tr><th scope="col">Data</th><th scope="col">UP ↑<br>(%)</th><th scope="col">JP ↑<br>(%)</th></tr></thead><tbody>
+<tr><th scope="row">25%<span class="delta">4,000 updates</span></th><td>79.4</td><td>46.3</td></tr>
+<tr><th scope="row">50%<span class="delta">8,000 updates</span></th><td>80.9</td><td>49.9</td></tr>
+<tr class="ours-row"><th scope="row">100%<span class="delta">16,000 updates</span></th><td>83.3</td><td>55.2</td></tr>
+</tbody></table>
+</article>
+</div>
+<details class="bench-details"><summary>Ablation scopes and budgets<span aria-hidden="true">+</span></summary><div><p>All ablations use the same 200-image IF-Bench subset. Token removal averages S1 and S2-mask; guidance averages S1, S2-mask, S3-mask and S4-noref, which is why the two reference rows report different scores. Component variants share four sub-settings and a shortened training schedule, so they are comparable within that block, not with the full model in the results table.</p><p>Data-scale variants keep the epoch count fixed and therefore differ in update count; JP changes in parentheses are computed before rounding, in percentage points.</p></div></details>
+</div>
+<div class="bench-block">
+<div class="bench-heading"><div><p class="eyebrow">FINE-GRAINED BREAKDOWNS</p><h3>Smaller regions. More targets.</h3></div></div>
+<figure class="paper-figure"><button type="button" class="image-button" data-image="assets/ifbench_stratified.svg" data-caption="IF-Bench UnitPass by selection area and target count, and JointPass by target count"><img src="assets/ifbench_stratified.svg" alt="IF-Bench UnitPass by area and target count and JointPass by target count, comparing SITEdit-2.1, Qwen-Image-2.1, MICE and FLUX.3 Klein" loading="lazy"></button></figure>
+<div class="bench-boundaries"><h4>Where errors remain</h4><div><p><strong>Ultra-small targets</strong>Selections below 0.1% of image area remain limited by the spatial resolution of two discrete Space Tokens and the 16×16-pixel patch behind each latent token.</p><p><strong>Dense or identical instances</strong>K ≥ 4 requests and attribute-free identical objects can compound regional errors and leave residual semantic coupling in the frozen backbone.</p><p><strong>Point-only parts</strong>One interior point localizes less accurately than a box or language: 73.85% mIoU versus 79.53% and 77.66% when a part and its host object share interiors.</p></div></div>
+</div>
+<div class="bench-block bench-efficiency">
+<div class="bench-heading"><div><p class="eyebrow">INFERENCE EFFICIENCY</p><h3>Joint editing without a separate VLM planner.</h3></div></div>
+<p class="bench-body">SITEdit shares GEM between grounding and condition encoding. All targets share a single denoising trajectory with two guidance branches, so DiT evaluations do not grow with target count.</p>
+<figure class="paper-figure"><button type="button" class="image-button" data-image="assets/ifbench_performance_efficiency.svg" data-caption="IF-Bench performance and warmed-up stage runtime comparison"><img src="assets/ifbench_performance_efficiency.svg" alt="Original IF-Bench performance and stage-wise efficiency comparison" loading="lazy"></button></figure>
+<details class="bench-details"><summary>Runtime, memory, and measurement protocol<span aria-hidden="true">+</span></summary><div>
+<div class="efficiency-tables"><div><h4>S1 · Language only</h4><table class="efficiency-table"><thead><tr><th scope="col">Method</th><th scope="col">Time<br><span>s ↓</span></th><th scope="col">Stage peak<br><span>GiB ↓</span></th><th scope="col">NFE<br><span>↓</span></th></tr></thead><tbody><tr><th scope="row">RePlan</th><td>48.62</td><td>57.98</td><td>80</td></tr><tr><th scope="row">MIRAGE</th><td>66.60</td><td>58.13</td><td>160.84</td></tr><tr><th scope="row">MICE</th><td>3.44</td><td>17.33</td><td>4</td></tr><tr><th scope="row">Qwen-Image-2.1</th><td>8.02</td><td>38.83</td><td>40</td></tr><tr class="ours-row"><th scope="row">SITEdit-2.1</th><td>26.14</td><td>41.26</td><td>80</td></tr></tbody></table></div><div><h4>S3 · Mask, no target descriptions</h4><table class="efficiency-table"><thead><tr><th scope="col">Method</th><th scope="col">Time<br><span>s ↓</span></th><th scope="col">Stage peak<br><span>GiB ↓</span></th><th scope="col">NFE<br><span>↓</span></th></tr></thead><tbody><tr><th scope="row">RePlan</th><td>44.26</td><td>57.98</td><td>80</td></tr><tr><th scope="row">MIRAGE</th><td>63.74</td><td>58.12</td><td>160</td></tr><tr><th scope="row">MICE</th><td>3.97</td><td>17.34</td><td>4</td></tr><tr><th scope="row">Qwen-Image-2.1</th><td>9.59</td><td>40.86</td><td>40</td></tr><tr class="ours-row"><th scope="row">SITEdit-2.1</th><td>23.61</td><td>41.20</td><td>80</td></tr></tbody></table></div></div>
+<p><strong>Hardware and cohort.</strong> Single NVIDIA H100 80GB, batch size 1, approximately 1 MP. Twenty source images were preselected: five at each K ∈ {2, 3, 4, 5}, using ID-hash seed 20261112. Runtime uses the common completed subset: 19 in S1 after one invalid RePlan box, and all 20 in S3-mask.</p>
+<p><strong>Timing.</strong> After warm-up, three CUDA-synchronized repetitions per request. Sum resident-stage runtimes within each repetition, take the median, then average over images. Condition preparation, encoding, host–device transfers, denoising, decoding, and compiler resets are included; initial weight loading and disk I/O are excluded. These are native-pipeline stage runtimes, not same-backbone speedups or end-to-end serving latency.</p>
+<p><strong>Memory and NFE.</strong> Stage peak is the maximum allocated GPU memory across independently resident stages, not simultaneous whole-pipeline memory. NFE counts DiT forward evaluations. Native backbones and sampling settings are preserved without CPU offload, approximate caching, or quantization. MICE uses a step-distilled Klein-4B backbone; SITEdit is not the fastest method in this comparison.</p>
+</div></details>
+</div>
+<div class="bench-block">
+<div class="bench-heading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h3>More qualitative results</h3></div></div>
+<figure class="paper-figure"><button class="image-button" data-image="assets/generalization-mira.svg" data-caption="MIRA-Bench panels (a–d), retaining source images, instructions, Qwen-Image-2.1 and SITEdit outputs"><img src="assets/generalization-mira.svg" alt="MIRA-Bench: part-level targeting, target-operation binding, local attribute control and material editing" loading="lazy"></button></figure>
+<figure class="paper-figure"><button class="image-button" data-image="assets/generalization-magicbrush.svg" data-caption="MagicBrush panels (e–f), retaining model identities and instructions"><img src="assets/generalization-magicbrush.svg" alt="MagicBrush examples of object placement and local replacement, with original model comparisons" loading="lazy"></button></figure>
+<figure class="paper-figure"><button class="image-button" data-image="assets/generalization-compbench.svg" data-caption="CompBench panels (g–h), retaining model identities and instructions"><img src="assets/generalization-compbench.svg" alt="CompBench examples of relational target selection and two-object addition" loading="lazy"></button></figure>
+</div>
+</section>
+</main>
+<footer class="wrap"><p class="footer-brand"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#space-mark"/></svg><strong>SITEdit</strong></p><p>Adapted from the Academic Project Page Template by Eliahu Horwitz, originally drawing on Nerfies. Layout, styles and interactions modified; visual design inspired by the RePlan project page. Template-derived website code is licensed under CC BY-SA 4.0. Paper images remain subject to their separate rights.</p></footer>
+<dialog id="viewer" aria-labelledby="viewer-caption"><p class="sr-only" id="viewer-caption"></p><button id="close-viewer" aria-label="Close full-screen image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="viewer-scroll"><img id="viewer-image" alt=""></div></dialog>
+</body>
+</html>

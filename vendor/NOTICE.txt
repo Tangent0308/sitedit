@@ -1,0 +1,8 @@
+Anime.js v3.2.2
+Copyright (c) 2019 Julian Garnier
+MIT License — see anime-LICENSE.md
+Source: https://github.com/juliangarnier/anime/tree/v3.2.2
+
+SITEdit hero-animation.js and hero-animation.css are original implementation files.
+Interaction reference: the three-stage teaser on https://replan-iv-edit.github.io/
+No RePlan example photos or React component source are bundled in this website.

@@ -1,0 +1,43 @@
+/* Unit colors follow the original teaser's spatial annotations. */
+#hero-teaser{--selected-color:#2855b2;--selected-ink:#234578}
+[data-subedit="1"],[data-unit-overlay="1"]{--unit-color:#80C458;--unit-ink:#487a30}
+[data-subedit="2"],[data-unit-overlay="2"]{--unit-color:#35A6BB;--unit-ink:#197184}
+[data-subedit="3"],[data-unit-overlay="3"]{--unit-color:#EC008C;--unit-ink:#b5006c}
+[data-subedit="4"],[data-unit-overlay="4"]{--unit-color:#D99A37;--unit-ink:#936018}
+.joint-instruction .subedit-id{min-width:28px;justify-content:center;margin-top:3px;padding:1px 5px;font-size:11px;line-height:1.75;border:1px solid color-mix(in srgb,var(--unit-color) 55%,#fff);background:color-mix(in srgb,var(--unit-color) 12%,#fff);border-radius:5px;color:var(--unit-ink);opacity:1}
+.joint-instruction button:hover{background:color-mix(in srgb,var(--unit-color) 5%,#fff);border-color:color-mix(in srgb,var(--unit-color) 20%,#fff)}
+.joint-instruction button[aria-pressed=true]{background:color-mix(in srgb,var(--unit-color) 8%,#fff);border-color:color-mix(in srgb,var(--unit-color) 38%,#fff);box-shadow:inset 2px 0 0 var(--unit-color)}
+.joint-instruction button[aria-pressed=true] .subedit-id{background:color-mix(in srgb,var(--unit-color) 17%,#fff);border-color:var(--unit-color)}
+.joint-instruction button:focus-visible{outline:2px solid var(--unit-color);outline-offset:3px}
+#hero-teaser .subedit-badge,#hero-teaser .scene-callout>span{color:var(--selected-ink);border-color:color-mix(in srgb,var(--selected-color) 50%,#fff);background:color-mix(in srgb,var(--selected-color) 12%,#fff)}
+#hero-teaser .scene-callout{border-color:color-mix(in srgb,var(--selected-color) 35%,#fff)}
+#hero-teaser .region-detail{border-color:color-mix(in srgb,var(--selected-color) 55%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--selected-color) 8%,transparent)}
+#hero-teaser .denoise-progress span{background:var(--selected-color)}
+#hero-teaser .scene-complete{color:var(--selected-ink);border-color:color-mix(in srgb,var(--selected-color) 40%,#fff)}
+.teaser-image .teaser-selections{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.teaser-selection{opacity:0;color:var(--unit-color)}
+/* Area paint stays clipped to its source geometry; box pigment uses tapered ribbons. */
+.sel-line,.sel-halo,.sel-fill,.sel-area-paint,.sel-box-paint{pointer-events:none}
+.sel-patch{transform-box:fill-box;transform-origin:center top;will-change:transform,opacity}
+.sel-brush-reveal{pointer-events:none}
+/* Compact Inter tags use screen-space sizing, independent of photo scale. */
+.sel-badge{--badge-label:#203b16}
+[data-unit-overlay="2"] .sel-badge{--badge-label:#123c44}
+[data-unit-overlay="3"] .sel-badge{--badge-label:#fff}
+[data-unit-overlay="4"] .sel-badge{--badge-label:#382609}
+.sel-badge rect{fill:var(--unit-color);fill-opacity:.98;stroke:none}
+.sel-badge text{fill:var(--badge-label);font:700 var(--badge-font-size,12px) var(--sans);text-anchor:middle;letter-spacing:0}
+.sel-point,.sel-point-halo{transform-box:fill-box;transform-origin:center}
+.sel-ripple{fill:none;stroke:currentColor;stroke-width:1;opacity:0;transform-box:fill-box;transform-origin:center}
+.region-detail .region-selection{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.detail-selection-group{color:var(--selected-color)}
+#hero-teaser .joint-instruction button{transition-duration:.12s}
+#hero-teaser .subedit-panel{backdrop-filter:none}
+#hero-teaser .region-result img,#hero-teaser .detail-result img,#hero-teaser .region-noise{will-change:opacity}
+#hero-teaser .denoise-progress span{width:100%;transform:scaleX(0);transform-origin:left;will-change:transform}
+#hero-teaser .candidate-outline{stroke:#80C458;fill:rgba(128,196,88,.07)}
+#hero-teaser .candidate-scene-label rect{stroke:#80C458}
+#hero-teaser .candidate-scene-label text{fill:#487a30}
+#hero-teaser .candidate-inspected .candidate-outline{fill:rgba(128,196,88,.16)}
+#hero-teaser .text-candidate.candidate-inspected{border-color:#80C458}
+@media(prefers-reduced-motion:reduce){.region-detail .region-selection{transition:none}.sel-ripple{display:none}}
