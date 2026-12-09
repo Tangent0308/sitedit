@@ -23,7 +23,8 @@
     ['S3', 'Point'], ['S3', 'Box'], ['S3', 'Mask'],
     ['S4', 'Named'], ['S4', 'Unnamed'], ['S5', 'Mixed']
   ];
-  const W = 660, H = 550, CX = 330, CY = 271, R = 176, MAX = 60;
+  const W = 620, H = 532, CX = 310, CY = 266, R = 176, MAX = 60;
+  const R_OUT = R + 19, LABEL_GAP = 14, LINE_GAP = 21, VIEW_PAD = 10;
   const host = document.getElementById('ifbench-radar');
   if (!host) return;
 
@@ -92,17 +93,79 @@
   });
 
   const cueLabels = svgEl('g', { class: 'radar-cues' }, svg);
-  CUE.forEach(([id, cue], i) => {
+  const cueNodes = CUE.map(([id, cue], i) => {
     const angle = (-90 + 36 * i) * Math.PI / 180;
     const cos = Math.cos(angle), sin = Math.sin(angle);
-    const lx = CX + (R + 30) * cos, ly = CY + (R + 30) * sin;
     const anchor = cos > 0.25 ? 'start' : (cos < -0.25 ? 'end' : 'middle');
-    const text = svgEl('text', { x: lx, y: ly - 3, class: 'radar-cue', 'text-anchor': anchor }, cueLabels);
-    const head = svgEl('tspan', { class: 'radar-cue-id', x: lx, dy: 0 }, text);
+    const vMode = sin < -0.6 ? 'top' : (sin > 0.6 ? 'bottom' : 'middle');
+    const initR = vMode === 'middle' ? R_OUT + LABEL_GAP + 6 : R_OUT + LABEL_GAP;
+    const lx = CX + initR * cos, ly = CY + initR * sin;
+    const initY = vMode === 'top' ? ly - 25 : (vMode === 'bottom' ? ly + 15.5 : ly - 5);
+    const text = svgEl('text', { x: lx.toFixed(2), y: initY.toFixed(2), class: 'radar-cue', 'text-anchor': anchor }, cueLabels);
+    const head = svgEl('tspan', { class: 'radar-cue-id', x: lx.toFixed(2), dy: 0 }, text);
     head.textContent = id;
-    const body = svgEl('tspan', { class: 'radar-cue-name', x: lx, dy: 23 }, text);
+    const body = svgEl('tspan', { class: 'radar-cue-name', x: lx.toFixed(2), dy: LINE_GAP }, text);
     body.textContent = cue;
+    return { text, head, body, cos, sin, vMode };
   });
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  let lastLayoutKey = '';
+  function layoutCueLabels(force = false) {
+    if (!svg.getBoundingClientRect().width) return;
+    const styleKey = `${getComputedStyle(cueNodes[0].head).fontSize}:${getComputedStyle(cueNodes[0].body).fontSize}`;
+    if (!force && styleKey === lastLayoutKey) return;
+
+    let maxAbsX = W / 2 - VIEW_PAD;
+    let maxAbsY = H / 2 - VIEW_PAD;
+    let measured = 0;
+
+    cueNodes.forEach(item => {
+      const box = item.text.getBBox();
+      if (!box.width || !box.height) return;
+      measured++;
+      const curX = parseFloat(item.text.getAttribute('x'));
+      const curY = parseFloat(item.text.getAttribute('y'));
+      const dxLeft = box.x - curX;
+      const dyTop = box.y - curY;
+      const bw = box.width, bh = box.height;
+
+      const boundsAt = r => {
+        const ax = CX + r * item.cos;
+        const ay = CY + r * item.sin;
+        const x0 = ax + dxLeft;
+        const y0 = item.vMode === 'top' ? ay - bh : (item.vMode === 'bottom' ? ay : ay - bh / 2);
+        return { ax, x0, y0, x1: x0 + bw, y1: y0 + bh };
+      };
+
+      let lo = R_OUT, hi = R_OUT + 120;
+      for (let k = 0; k < 22; k++) {
+        const mid = (lo + hi) / 2;
+        const b = boundsAt(mid);
+        const dist = Math.hypot(clamp(CX, b.x0, b.x1) - CX, clamp(CY, b.y0, b.y1) - CY);
+        if (dist < R_OUT + LABEL_GAP) lo = mid;
+        else hi = mid;
+      }
+
+      const placed = boundsAt(hi);
+      const sx = placed.ax.toFixed(2);
+      const sy = (placed.y0 - dyTop).toFixed(2);
+      item.text.setAttribute('x', sx);
+      item.text.setAttribute('y', sy);
+      item.head.setAttribute('x', sx);
+      item.body.setAttribute('x', sx);
+
+      maxAbsX = Math.max(maxAbsX, Math.abs(placed.x0 - CX), Math.abs(placed.x1 - CX));
+      maxAbsY = Math.max(maxAbsY, Math.abs(placed.y0 - CY), Math.abs(placed.y1 - CY));
+    });
+
+    if (measured === cueNodes.length) {
+      lastLayoutKey = styleKey;
+      const halfW = Math.max(W / 2, Math.ceil(maxAbsX + VIEW_PAD));
+      const halfH = Math.max(H / 2, Math.ceil(maxAbsY + VIEW_PAD));
+      svg.setAttribute('viewBox', `${CX - halfW} ${CY - halfH} ${halfW * 2} ${halfH * 2}`);
+    }
+  }
 
   const series = svgEl('g', { class: 'radar-series' }, svg);
   // Draw the weakest model first so SITEdit-2.1 stays on top.
@@ -227,6 +290,18 @@
   watcher.observe(host);
 
   select(MODELS[0].key, false);
+
+  layoutCueLabels(true);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => layoutCueLabels(true));
+  }
+  if (typeof ResizeObserver === 'function') {
+    let layoutFrame = 0;
+    new ResizeObserver(() => {
+      if (layoutFrame) return;
+      layoutFrame = requestAnimationFrame(() => { layoutFrame = 0; layoutCueLabels(false); });
+    }).observe(host);
+  }
 
   const opener = document.getElementById('radar-open');
   if (opener) opener.addEventListener('click', () => {

@@ -10,14 +10,14 @@
 .radar-open{display:block;width:100%;max-width:560px;margin:2px auto 0;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px}
 .radar-open>span{display:block}
 #ifbench-radar{display:block;width:100%;height:auto}
-#ifbench-radar svg{display:block;width:100%;height:auto;overflow:visible}
+#ifbench-radar svg{display:block;width:100%;height:auto}
 .radar-ring{fill:none;stroke:#cdd9e8;stroke-width:1}
-.radar-ring,.radar-model{transform-box:view-box;transform-origin:50% 49.27%}
+.radar-ring,.radar-model{transform-box:view-box;transform-origin:50% 50%}
 .radar-ring.is-outer{stroke:#c2cfe0;stroke-width:1.4}
 .radar-spoke{stroke:#dfe6ef;stroke-width:1}
 .radar-tick{fill:#93a3b7;font:500 12px/1 var(--sans);font-variant-numeric:tabular-nums}
-.radar-cue-id{fill:#415b7e;font:650 24px/1 var(--sans)}
-.radar-cue-name{fill:#657b96;font:500 21px/1 var(--sans)}
+.radar-cue-id{fill:#415b7e;font:650 20px/1 var(--sans)}
+.radar-cue-name{fill:#657b96;font:500 18px/1 var(--sans)}
 .radar-model polygon{fill-opacity:.045;stroke-width:2.4;stroke-linejoin:round;transition:opacity .32s ease,stroke-width .32s ease,fill-opacity .32s ease}
 .radar-model{transition:opacity .32s ease}
 .radar-model .radar-dot{transition:opacity .32s ease,r .32s ease}
@@ -57,7 +57,7 @@
 .score-delta{margin:0;font-size:12px;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums}
  @media(max-width:1000px){
  .radar-overview{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
- .radar-figure{padding:18px 16px 18px 10px}
+ .radar-figure{padding:18px 16px}
  .model-score{padding:26px 24px}
  .score-value strong{font-size:46px}
  .score-model h4{font-size:22px}
@@ -80,8 +80,6 @@
 }
 @media(max-width:420px){
  .radar-tick{display:none}
- .radar-cue-id{font-size:26px}
- .radar-cue-name{font-size:23px}
  .radar-legend{gap:5px}
  .radar-chip{padding:7px 9px 7px 8px;font-size:12px}
 }
