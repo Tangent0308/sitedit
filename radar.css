@@ -1,8 +1,9 @@
 /* IF-Bench leaderboard overview: drawn radar, model-scoped score card. */
 .radar-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:0;align-items:stretch;margin:0 0 32px;padding:0;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm)}
 .radar-figure{display:flex;flex-direction:column;justify-content:center;min-width:0;margin:0;padding:20px 28px 24px;background:linear-gradient(180deg,#fbfcfe,#f6f9fd);border-right:1px solid var(--line)}
-.radar-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px}
-.radar-topline>span{font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.radar-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px;padding:0}
+.radar-topline .figure-header{margin:0}
+.radar-metric{font-size:11px;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .radar-replay{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);transition:color .2s,background .2s,border-color .2s,transform .2s}
 .radar-replay svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .radar-replay:hover{color:var(--accent-ink);border-color:var(--accent-line);background:#fff;transform:rotate(-40deg)}

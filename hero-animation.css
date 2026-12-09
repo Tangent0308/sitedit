@@ -24,10 +24,9 @@
 .teaser-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .teaser-image .teaser-original{z-index:0}
 .teaser-image .teaser-selection{z-index:1;opacity:0}
-.teaser-caption{position:absolute;top:9px;left:10px;right:10px;z-index:5;display:flex;align-items:flex-start;gap:8px;margin:0;font-size:12px;line-height:1.4;letter-spacing:0;pointer-events:none}
-.scene-stage-chip{display:inline-flex;align-items:center;gap:7px;color:var(--body);padding:6px 9px;border-radius:6px;background:rgba(255,255,255,.94);max-width:70%}
-.teaser-caption .dot{flex:0 0 5px;width:5px;height:5px;margin:0}
-.teaser-reset{margin-left:auto;padding:5px 10px;min-height:32px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);font-size:12px;line-height:1.4;pointer-events:auto;white-space:nowrap}
+.teaser-caption{margin:0 0 10px;padding:0;min-height:30px}
+.teaser-caption .figure-name{flex:1 1 auto}
+.teaser-reset{margin-left:auto;padding:4px 10px;min-height:28px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);font-size:12px;line-height:1.4;white-space:nowrap;flex:0 0 auto}
 .teaser-reset:hover{background:var(--soft);color:var(--ink)}
 /* The instruction below already supplies this text; retain live announcements only. */
 .scene-callout{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -55,7 +54,7 @@
 .candidate-process{display:none!important}
 .subedit-images{min-width:0;max-width:none;width:100%;margin:0}
 .subedit-images figure{position:relative;min-width:0;margin:0}
-.subedit-images figcaption{position:absolute;left:7px;bottom:7px;z-index:3;font-size:10px;line-height:1.4;font-weight:600;letter-spacing:.04em;color:var(--body);margin:0;padding:4px 6px;background:rgba(255,255,255,.93);border-radius:4px;pointer-events:none}
+.subedit-images .figure-header{margin:0 0 10px}
 .subedit-images img{width:100%;height:auto;aspect-ratio:151 / 121;object-fit:contain}
 .region-detail{position:relative;isolation:isolate;border-radius:7px!important;border:1px solid var(--line)}
 .region-result{position:absolute;z-index:4;pointer-events:none;overflow:hidden}
@@ -103,13 +102,13 @@
  .teaser-sidebar{padding:6px;gap:0}.teaser-sidebar-title{display:none}
  .teaser-stages{gap:3px;margin:0;width:100%;display:grid;grid-template-columns:1fr 1.2fr 1fr}.teaser-step{padding:5px 4px;gap:0;min-height:38px;justify-content:center}.teaser-step strong{font-size:11px;white-space:nowrap}.step-icon{display:none}
  .teaser-workspace{grid-template-columns:minmax(0,1fr);padding:7px 7px 12px;gap:10px}
- .teaser-scene{grid-column:1}.teaser-caption{top:6px;left:6px;right:6px;font-size:10px}
- .scene-stage-chip{max-width:calc(100% - 99px);font-size:10px;padding:4px 6px}.teaser-reset{min-height:30px;padding:4px 6px;font-size:10px}
+ .teaser-scene{grid-column:1}.teaser-caption{margin:0 0 10px;padding:0;min-height:28px}
+ .teaser-reset{min-height:28px;padding:4px 8px;font-size:11px}
  .joint-request{grid-column:1;padding:0}.joint-instruction{gap:2px}.instruction-quote{font-size:25px}.subedit-list{padding-left:5px;gap:1px}
  .joint-instruction button{font-size:14px;min-height:40px;line-height:1.6;padding:5px 6px}
  .subedit-panel{grid-column:1;border-left:0;border-top:1px solid var(--hair);padding:10px 0 0;gap:7px}
  .subedit-heading{min-height:24px}.subedit-images{width:100%}.subedit-images figure{display:grid;grid-template-columns:1fr;gap:0}
- .subedit-images figcaption{margin:0}.subedit-panel .region-detail{width:100%;max-width:none}
+ .subedit-panel .region-detail{width:100%;max-width:none}
  .subedit-panel.candidate-confirmed .text-candidates{top:10px}.subedit-panel.candidate-confirmed .candidate-choice{min-height:32px!important;width:38px}
  .text-candidates{gap:8px}.text-candidate{padding:6px}.candidate-choice{min-height:38px!important}
  .denoise-progress{left:0}.scene-complete{bottom:7px;font-size:10px}

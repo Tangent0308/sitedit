@@ -90,7 +90,7 @@ function renderCase(animate = true, baselineOnly = false) {
     const error = img.nextElementSibling;
     if (error?.classList.contains('media-error')) error.remove();
   });
-  $('baseline-label').textContent = labels[baseline].toUpperCase();
+  $('baseline-label').textContent = labels[baseline];
   document.querySelectorAll('[data-case]').forEach(tab => {
     const selected = Number(tab.dataset.case) === selectedCase;
     tab.setAttribute('aria-selected', selected);

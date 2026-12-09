@@ -151,7 +151,7 @@
   function hideResult() {
     stopPlayback();resultVisible=false;elapsed=0;resultLayer.hidden=true;detailLayer.hidden=true;progress.hidden=true;viewerLayer.hidden=true;viewerSelection.hidden=true;viewerKind=null;complete.hidden=true;setStage(selected===null?'input':'selection');
     progressFill.style.transform='scaleX(0)';progress.setAttribute('aria-valuenow','0');
-    $('subedit-region-label').textContent='SELECTED REGION';
+    $('subedit-region-label').textContent='Selected Region';
     sceneButton.dataset.image=asset('hero-original.svg');sceneButton.dataset.caption='Original market scene before the joint request';
     sceneButton.setAttribute('aria-label','View full screen: original market scene');
     if(selected!==null) {beforeButton.dataset.image=asset(`u${selected}-before.svg`);beforeButton.dataset.caption=`U${selected} selected region: ${units[selected].title}`;beforeButton.setAttribute('aria-label',`View full screen: ${beforeButton.dataset.caption}`);}
@@ -194,7 +194,7 @@
   function finish() {
     stopPlayback();elapsed=duration;paint(1);progress.hidden=true;
     clearSpatialAnnotations();
-    $('teaser-stage-label').textContent=`U${selected} · edited region`;$('subedit-region-label').textContent=`EDITED REGION · U${selected}`;
+    $('teaser-stage-label').textContent=`U${selected} · edited region`;$('subedit-region-label').textContent=`Edited Region · U${selected}`;
     status.textContent=units[selected].result;
     sceneButton.setAttribute('aria-label',`View full screen: scene with U${selected} edited region`);
     beforeButton.setAttribute('aria-label',`View full screen: U${selected} edited region`);
@@ -217,7 +217,7 @@
     Object.assign(resultLayer.style,{left:`${x/1896*100}%`,top:`${y/830*100}%`,width:`${w/1896*100}%`,height:`${h/830*100}%`});
     if(reducedMotion.matches) {finish();return;}
     playing=true;lastTime=null;paint(elapsed/duration);refreshAction();
-    $('teaser-stage-label').textContent=`U${selected} · noise → edited region`;$('subedit-region-label').textContent=`EDITING REGION · U${selected}`;
+    $('teaser-stage-label').textContent=`U${selected} · noise → edited region`;$('subedit-region-label').textContent=`Editing Region · U${selected}`;
     status.textContent=`U${selected}: noise fades into the edit in the same image.`;
     if(selected===1)setProcess('result');frame=requestAnimationFrame(tick);
   }
