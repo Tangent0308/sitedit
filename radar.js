@@ -29,7 +29,7 @@
   if (!host) return;
 
   const NS = 'http://www.w3.org/2000/svg';
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ease = 'cubic-bezier(.22,1,.36,1)';
 
   const point = (index, value) => {
@@ -215,9 +215,9 @@
   let selected = MODELS[0].key;
   const card = document.getElementById('leaderboard-score');
   const field = { name: document.getElementById('score-name'), rank: document.getElementById('score-rank'),
-    jp: document.getElementById('score-jp'), up: document.getElementById('score-up'),
-    bar: document.getElementById('score-up-bar'), note: document.getElementById('score-delta'),
-    dot: document.getElementById('score-dot') };
+    jp: document.getElementById('score-jp'), jpBar: document.getElementById('score-jp-bar'),
+    up: document.getElementById('score-up'), upBar: document.getElementById('score-up-bar'),
+    note: document.getElementById('score-delta'), dot: document.getElementById('score-dot') };
 
   function focus(key, keep) {
     series.dataset.mode = keep ? 'select' : 'focus';
@@ -231,38 +231,54 @@
     field.name.textContent = model.name;
     field.rank.textContent = 'Rank ' + model.rank + ' of 9';
     field.note.textContent = model.note || ('JP −' + (49.9 - model.jp).toFixed(1) + ' pp vs SITEdit-2.1');
-    field.up.textContent = model.up.toFixed(1) + '%';
-    field.bar.style.width = model.up + '%';
+    field.jpBar.style.width = model.jp + '%';
+    field.upBar.style.width = model.up + '%';
   }
 
-  let numberFrame = 0;
-  function countTo(node, from, to) {
+  let numberFrame = 0, shownJp = MODELS[0].jp, shownUp = MODELS[0].up;
+  function countMetrics(toJp, toUp, animateNumber = true) {
     cancelAnimationFrame(numberFrame);
-    if (reduced) { node.textContent = to.toFixed(1); return; }
-    const start = performance.now(), span = 380;
+    numberFrame = 0;
+    if (!animateNumber || reducedMotion.matches) {
+      shownJp = toJp; shownUp = toUp;
+      field.jp.textContent = toJp.toFixed(1);
+      field.up.textContent = toUp.toFixed(1);
+      return;
+    }
+    const fromJp = shownJp, fromUp = shownUp;
+    const start = performance.now(), span = 420;
     function step(now) {
       const t = Math.min((now - start) / span, 1);
       const eased = 1 - Math.pow(1 - t, 3);
-      node.textContent = (from + (to - from) * eased).toFixed(1);
+      shownJp = fromJp + (toJp - fromJp) * eased;
+      shownUp = fromUp + (toUp - fromUp) * eased;
+      field.jp.textContent = shownJp.toFixed(1);
+      field.up.textContent = shownUp.toFixed(1);
       if (t < 1) numberFrame = requestAnimationFrame(step);
+      else { numberFrame = 0; shownJp = toJp; shownUp = toUp; }
     }
     numberFrame = requestAnimationFrame(step);
   }
 
   function select(key, animateNumber = true) {
     const model = MODELS.find(m => m.key === key);
-    const previous = parseFloat(field.jp.textContent) || 0;
     selected = key;
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.key === key)));
     paint(key);
-    if (animateNumber) countTo(field.jp, previous, model.jp);
-    else field.jp.textContent = model.jp.toFixed(1);
+    countMetrics(model.jp, model.up, animateNumber);
     focus(key, true);
   }
 
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      const model = MODELS.find(m => m.key === selected);
+      if (model) countMetrics(model.jp, model.up, false);
+    }
+  });
+
   // Staggered draw-in, revealed once the chart enters the viewport.
   function play() {
-    if (reduced) return;
+    if (reducedMotion.matches) return;
     const rings = [...grid.querySelectorAll('.radar-ring')];
     rings.forEach((ring, i) => ring.animate(
       [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'scale(1)' }],
