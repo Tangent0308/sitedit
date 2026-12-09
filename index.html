@@ -141,7 +141,7 @@
 <div class="abstract prose"><p>Fine-grained image editing requires more than knowing what to change: each instruction must stay attached to the right region. SITEdit combines points, boxes, masks, and language into instruction-bound spatial conditions, enabling multiple targets to be edited in a single joint request.</p><p>Space Tokens and a shared Grounding and Encoding Model (GEM) establish region–instruction correspondence. Read–Edit training teaches the diffusion transformer to use that correspondence. SITEdit-462K supplies region-aware training data, while IF-Bench evaluates complete multi-target requests.</p></div>
 <div class="three"><article><div class="card-meta"><svg class="concept-icon" viewBox="0 0 32 32" aria-hidden="true"><use href="#space-mark"/></svg><span class="number">01</span></div><h3>Bind regions to instructions</h3><p>Space Tokens + shared GEM unify heterogeneous selections while preserving each target’s own edit intent.</p></article><article><div class="card-meta"><svg class="concept-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h9a2 2 0 0 1 2 2v18a4 4 0 0 0-4-3H5V7Zm22 0h-9a2 2 0 0 0-2 2v18a4 4 0 0 1 4-3h7V7ZM9 12h3m-3 5h3m8-5h3m-3 5h3"/></svg><span class="number">02</span></div><h3>Read before editing</h3><p>Read–Edit training prioritizes spatial alignment, then emphasizes editing while retaining identification supervision.</p></article><article><div class="card-meta"><svg class="concept-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><rect x="18" y="5" width="9" height="9" rx="2"/><rect x="5" y="18" width="9" height="9" rx="2"/><path d="m19 23 3 3 6-7"/></svg><span class="number">03</span></div><h3>Evaluate the whole request</h3><p>Region-aware data and JointPass evaluation make multi-target adherence explicit, rather than highlighting only a successful crop.</p></article></div>
 <div id="results" class="overview-examples" aria-labelledby="overview-examples-title">
-<h3 id="overview-examples-title">Qualitative Comparisons</h3><p class="intro-text">Fine-grained multi-target editing with language and spatial inputs</p>
+<div class="section-subheading"><h3 id="overview-examples-title" class="section-subtitle">Qualitative Comparisons</h3><p class="intro-text">Fine-grained multi-target editing with language and spatial inputs</p></div>
 <div class="tabs" role="tablist" aria-label="Editing capabilities"><button role="tab" id="tab-3" aria-controls="case-panel" aria-selected="true" data-case="3"><span class="tab-label">Mixed Spatial Inputs</span></button><button role="tab" id="tab-0" aria-controls="case-panel" aria-selected="false" data-case="0" tabindex="-1"><span class="tab-label">Part-level Editing</span></button><button role="tab" id="tab-1" aria-controls="case-panel" aria-selected="false" data-case="1" tabindex="-1"><span class="tab-label">Similar-instance Editing</span></button><button role="tab" id="tab-2" aria-controls="case-panel" aria-selected="false" data-case="2" tabindex="-1"><span class="tab-label">Point Selection without Target Names</span></button></div>
 <div id="case-panel" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
 <div class="case-toolbar"><h3 id="case-title">Mixed spatial inputs in one request</h3><div class="case-actions"><button id="previous-case" class="button" aria-label="Previous example">← Previous</button><button id="next-case" class="button" aria-label="Next example">Next →</button></div></div>
@@ -170,7 +170,7 @@
 <div><strong>62.9<span>%</span></strong><span>requests with 4–5 targets</span></div>
 </div>
 <div class="bench-block">
-<div class="bench-heading"><div><p class="eyebrow">CONTROLLED INTERACTIONS</p><h3>Five settings, ten sub-settings</h3></div></div>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">CONTROLLED INTERACTIONS</p><h3 class="section-subtitle">Five settings, ten sub-settings</h3></div></div>
 <div class="setting-grid">
 <article><span class="setting-id">S1</span><h4>Language only</h4><p>Target descriptions without spatial cues.</p><div class="setting-inputs"><span>Text</span></div></article>
 <article><span class="setting-id">S2</span><h4>Text-driven</h4><p>Target descriptions paired with a spatial cue.</p><div class="setting-inputs"><span>Point</span><span>Box</span><span>Mask</span></div></article>
@@ -181,7 +181,7 @@
 <figure class="paper-figure"><button type="button" class="image-button" data-image="assets/ifbench_overview.svg" data-caption="IF-Bench: matched interaction settings and dataset statistics"><img src="assets/ifbench_overview.svg" alt="IF-Bench five interaction settings and distributions of target count, selection area and editing operation" loading="lazy"></button></figure>
 </div>
 <div class="bench-block">
-<div class="bench-heading"><div><p class="eyebrow">EVALUATION</p><h3>Individual success is not joint completion.</h3></div></div>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">EVALUATION</p><h3 class="section-subtitle">Individual success is not joint completion.</h3></div></div>
 <div class="bench-protocol-grid"><article><span class="protocol-symbol">UP</span><h4>UnitPass</h4><p>Fraction of editing units passing all three checks:</p><ul><li>Edit correctness</li><li>Local content preservation</li><li>Visual quality</li></ul></article><article><span class="protocol-symbol">JP</span><h4>JointPass</h4><p>Fraction of complete requests where:</p><ul><li>Every editing unit passes</li><li>Whole-image preservation passes</li><li>Whole-image quality passes</li></ul></article><article class="judge-card"><span class="protocol-symbol"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#space-mark"/></svg></span><h4>One common judge</h4><p>Qwen3.8-Flash-Next-FP8 evaluates all methods. Mean UP and JP each average the ten sub-settings equally.</p><p>JP is the primary metric: one failed unit prevents the whole request from passing.</p></article></div>
 <details class="bench-details"><summary>Construction and quality control<span aria-hidden="true">+</span></summary><div><p>Requests use DenseWorld-1M source images and region annotations, with compatible edits on distinct objects. Two reviewers independently check instructions and masks, then jointly resolve disagreements.</p><p>Paired instructions include or omit target descriptions. Points, boxes, and masks are derived from the same reviewed selections. Source images are deduplicated and checked for overlap with SITEdit-462K.</p></div></details>
 </div>
@@ -195,7 +195,7 @@
 <section id="experiments" class="wrap section">
 <p class="eyebrow">05 / EXPERIMENTS</p><h2>Experiments</h2><p class="intro-text">Quantitative evaluation on IF-Bench and public editing benchmarks</p>
 <div class="bench-block">
-<div class="bench-heading"><div><p class="eyebrow">QUANTITATIVE RESULTS</p><h3>IF-Bench Leaderboard</h3></div></div>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">QUANTITATIVE RESULTS</p><h3 class="section-subtitle">IF-Bench Leaderboard</h3></div></div>
 <div class="leaderboard-overview radar-overview">
 <figure class="radar-figure">
 <div class="radar-topline"><span>JointPass (%)</span></div>
@@ -217,7 +217,7 @@
 <div class="bench-pair-gains"><p><strong>SITEdit-2511</strong><span>Qwen-Image-Edit-2511</span><b>10.1 → 30.4<span> JP · +20.3 pp</span></b></p><p><strong>SITEdit-2.1</strong><span>Qwen-Image-2.1</span><b>29.4 → 49.9<span> JP · +20.5 pp</span></b></p></div>
 </div>
 <div class="bench-block">
-<div class="bench-heading"><div><p class="eyebrow">PUBLIC BENCHMARKS</p><h3>Instruction-based editing beyond IF-Bench</h3></div></div>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">PUBLIC BENCHMARKS</p><h3 class="section-subtitle">Instruction-based editing beyond IF-Bench</h3></div></div>
 <div class="exp-result-shell">
 <div class="exp-result-nav" id="external-tabs" role="tablist" aria-label="Public benchmark">
 <button type="button" role="tab" id="external-tab-mira" aria-controls="external-panel" aria-selected="true" data-external="mira">MIRA-Bench</button>
@@ -238,7 +238,7 @@
 </div></details>
 </div>
 <div class="bench-block">
-<div class="bench-heading"><div><p class="eyebrow">ABLATIONS</p><h3>Ablation studies</h3></div></div>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">ABLATIONS</p><h3 class="section-subtitle">Ablation studies</h3></div></div>
 <div class="exp-cards">
 <article class="exp-card">
 <div class="exp-card-head"><strong>Space Tokens</strong></div>
@@ -276,13 +276,12 @@
 <details class="bench-details"><summary>Ablation scopes and budgets<span aria-hidden="true">+</span></summary><div><p>All ablations use the same 200-image IF-Bench subset. Token removal averages S1 and S2-mask; guidance averages S1, S2-mask, S3-mask and S4-noref, which is why the two reference rows report different scores. Component variants share four sub-settings and a shortened training schedule, so they are comparable within that block, not with the full model in the results table.</p><p>Data-scale variants keep the epoch count fixed and therefore differ in update count; JP changes in parentheses are computed before rounding, in percentage points.</p></div></details>
 </div>
 <div class="bench-block">
-<div class="bench-heading"><div><p class="eyebrow">FINE-GRAINED BREAKDOWNS</p><h3>Smaller regions. More targets.</h3></div></div>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">FINE-GRAINED BREAKDOWNS</p><h3 class="section-subtitle">Smaller regions. More targets.</h3></div></div>
 <figure class="paper-figure"><button type="button" class="image-button" data-image="assets/ifbench_stratified.svg" data-caption="IF-Bench UnitPass by selection area and target count, and JointPass by target count"><img src="assets/ifbench_stratified.svg" alt="IF-Bench UnitPass by area and target count and JointPass by target count, comparing SITEdit-2.1, Qwen-Image-2.1, MICE and FLUX.3 Klein" loading="lazy"></button></figure>
 <div class="bench-boundaries"><h4>Where errors remain</h4><div><p><strong>Ultra-small targets</strong>Selections below 0.1% of image area remain limited by the spatial resolution of two discrete Space Tokens and the 16×16-pixel patch behind each latent token.</p><p><strong>Dense or identical instances</strong>K ≥ 4 requests and attribute-free identical objects can compound regional errors and leave residual semantic coupling in the frozen backbone.</p><p><strong>Point-only parts</strong>One interior point localizes less accurately than a box or language: 73.85% mIoU versus 79.53% and 77.66% when a part and its host object share interiors.</p></div></div>
 </div>
 <div class="bench-block bench-efficiency">
-<div class="bench-heading"><div><p class="eyebrow">INFERENCE EFFICIENCY</p><h3>Joint editing without a separate VLM planner.</h3></div></div>
-<p class="bench-body">SITEdit shares GEM between grounding and condition encoding. All targets share a single denoising trajectory with two guidance branches, so DiT evaluations do not grow with target count.</p>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">INFERENCE EFFICIENCY</p><h3 class="section-subtitle">Joint editing without a separate VLM planner.</h3><p class="bench-body">SITEdit shares GEM between grounding and condition encoding. All targets share a single denoising trajectory with two guidance branches, so DiT evaluations do not grow with target count.</p></div></div>
 <figure class="paper-figure"><button type="button" class="image-button" data-image="assets/ifbench_performance_efficiency.svg" data-caption="IF-Bench performance and warmed-up stage runtime comparison"><img src="assets/ifbench_performance_efficiency.svg" alt="Original IF-Bench performance and stage-wise efficiency comparison" loading="lazy"></button></figure>
 <details class="bench-details"><summary>Runtime, memory, and measurement protocol<span aria-hidden="true">+</span></summary><div>
 <div class="efficiency-tables"><div><h4>S1 · Language only</h4><table class="efficiency-table"><thead><tr><th scope="col">Method</th><th scope="col">Time<br><span>s ↓</span></th><th scope="col">Stage peak<br><span>GiB ↓</span></th><th scope="col">NFE<br><span>↓</span></th></tr></thead><tbody><tr><th scope="row">RePlan</th><td>48.62</td><td>57.98</td><td>80</td></tr><tr><th scope="row">MIRAGE</th><td>66.60</td><td>58.13</td><td>160.84</td></tr><tr><th scope="row">MICE</th><td>3.44</td><td>17.33</td><td>4</td></tr><tr><th scope="row">Qwen-Image-2.1</th><td>8.02</td><td>38.83</td><td>40</td></tr><tr class="ours-row"><th scope="row">SITEdit-2.1</th><td>26.14</td><td>41.26</td><td>80</td></tr></tbody></table></div><div><h4>S3 · Mask, no target descriptions</h4><table class="efficiency-table"><thead><tr><th scope="col">Method</th><th scope="col">Time<br><span>s ↓</span></th><th scope="col">Stage peak<br><span>GiB ↓</span></th><th scope="col">NFE<br><span>↓</span></th></tr></thead><tbody><tr><th scope="row">RePlan</th><td>44.26</td><td>57.98</td><td>80</td></tr><tr><th scope="row">MIRAGE</th><td>63.74</td><td>58.12</td><td>160</td></tr><tr><th scope="row">MICE</th><td>3.97</td><td>17.34</td><td>4</td></tr><tr><th scope="row">Qwen-Image-2.1</th><td>9.59</td><td>40.86</td><td>40</td></tr><tr class="ours-row"><th scope="row">SITEdit-2.1</th><td>23.61</td><td>41.20</td><td>80</td></tr></tbody></table></div></div>
@@ -292,7 +291,7 @@
 </div></details>
 </div>
 <div class="bench-block">
-<div class="bench-heading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h3>More qualitative results</h3></div></div>
+<div class="bench-heading section-subheading"><div><p class="eyebrow">QUALITATIVE RESULTS</p><h3 class="section-subtitle">More qualitative results</h3></div></div>
 <figure class="paper-figure"><button class="image-button" data-image="assets/generalization-mira.svg" data-caption="MIRA-Bench panels (a–d), retaining source images, instructions, Qwen-Image-2.1 and SITEdit outputs"><img src="assets/generalization-mira.svg" alt="MIRA-Bench: part-level targeting, target-operation binding, local attribute control and material editing" loading="lazy"></button></figure>
 <figure class="paper-figure"><button class="image-button" data-image="assets/generalization-magicbrush.svg" data-caption="MagicBrush panels (e–f), retaining model identities and instructions"><img src="assets/generalization-magicbrush.svg" alt="MagicBrush examples of object placement and local replacement, with original model comparisons" loading="lazy"></button></figure>
 <figure class="paper-figure"><button class="image-button" data-image="assets/generalization-compbench.svg" data-caption="CompBench panels (g–h), retaining model identities and instructions"><img src="assets/generalization-compbench.svg" alt="CompBench examples of relational target selection and two-object addition" loading="lazy"></button></figure>
