@@ -118,6 +118,7 @@ figcaption{font-size:13px;font-weight:600;line-height:1.5;letter-spacing:.035em;
 .paper-figure:hover{box-shadow:var(--shadow-lg)}
 .paper-figure .image-button,.paper-figure img{border-radius:16px}
 .paper-figure figcaption{font-size:13px;font-weight:400;letter-spacing:0;line-height:1.7;margin:16px 0 0;padding:12px 2px 0;border-top:1px solid var(--hair);color:var(--muted)}
+.paper-figure .figure-title{font-family:var(--sans);color:var(--ink);font-size:15px;font-weight:650;line-height:1.4;letter-spacing:-.01em;margin:0 0 12px;padding:0;border-top:0;text-align:left;text-transform:none}
 
 /* Text panels and contribution cards. */
 .abstract{background:#fff;border:1px solid var(--hair);border-left:3px solid var(--accent-line);border-radius:16px;padding:30px 34px;
@@ -262,6 +263,7 @@ dialog#viewer::backdrop{background:#0b1220;backdrop-filter:none}
   .metrics strong{font-size:28px}
   .metrics p{font-size:13px}
   .paper-figure{padding:12px;margin:24px auto;border-radius:18px}
+  .paper-figure .figure-title{font-size:14px}
   .paper-figure .image-button,.paper-figure img{border-radius:12px}
   .limitations{padding:24px}
   .limitations p:last-child{font-size:15px}
