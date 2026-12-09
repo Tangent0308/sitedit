@@ -38,9 +38,8 @@ h3{font-size:18px;font-weight:650;line-height:1.4;letter-spacing:-.015em;margin:
 .section>.intro-text{text-align:center}
 .overview-examples{margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
 .section-subheading{max-width:1056px;margin:0 auto 24px;text-align:left}
-.section-subheading .eyebrow{margin:0 0 10px;color:var(--accent-ink);font-size:11px;letter-spacing:.12em;text-align:left}
+.section-subheading .eyebrow{font-family:var(--sans);color:var(--accent-ink);font-size:11px;font-weight:650;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;text-align:left;margin:0 0 10px}
 .section-subtitle{font-family:var(--sans);color:var(--ink);font-size:26px;font-weight:650;line-height:1.3;letter-spacing:-.025em;text-align:left;margin:0}
-.section-subheading .intro-text,.section-subheading .bench-body{margin:12px 0 0;text-align:left}
 .muted{color:var(--muted)}
 .small{font-size:14px;line-height:1.6}
 
