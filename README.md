@@ -36,9 +36,15 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000` in a modern browser.
 
+## Resources
+
+- **Model**: https://huggingface.co/TTangenty/SITEdit
+- **IF-Bench**: https://huggingface.co/datasets/TTangenty/IF-Bench
+- **SITEdit-462K**: https://huggingface.co/datasets/TTangenty/SITEdit-462K
+
 ## Updating Resource Links
 
-The **Download PDF**, **Paper**, **Code**, **Model**, and **Benchmark & Dataset** buttons in `.hero-actions` inside `index.html` are currently disabled pending official release links. Once published, replace each `<button ... disabled>` with `<a class="button resource-button" href="...">` while preserving the existing SVG icons and labels.
+The **Download PDF**, **Paper**, and **Code** buttons in `.hero-actions` inside `index.html` remain disabled pending official release links. Once published, replace each `<button ... disabled>` with `<a class="button resource-button" href="...">` while preserving the existing SVG icons and labels.
 
 ## Rights and Attribution
 
