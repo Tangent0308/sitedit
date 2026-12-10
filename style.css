@@ -303,6 +303,7 @@ dialog#viewer::backdrop{background:#0b1220;backdrop-filter:none}
 .setting-inputs span{border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--body);font-size:11px;padding:3px 6px;line-height:1.5;font-weight:500}
 .bench-block .paper-figure{max-width:none;margin:24px 0 0}
 .bench-block .section-subheading+.paper-figure{margin-top:0}
+.bench-efficiency .paper-figure{max-width:640px}
 .bench-result-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:22px 24px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:16px 16px 0 0;margin-bottom:-1px}
 .bench-result-summary>div{min-width:0;padding:0 20px}
 .bench-result-summary>div+div{border-left:1px solid var(--accent-line)}

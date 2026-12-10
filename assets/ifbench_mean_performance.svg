@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" width="240pt" height="184pt" viewBox="6 11 240 184" version="1.1"><title>IF-Bench mean UnitPass and JointPass comparison</title><metadata>
+  <rdf:RDF>
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:date>2026-11-17T11:22:18.170441</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs><style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style><clipPath id="pa3193c434e">
+   <rect x="38.16" y="20.88" width="192.96" height="133.92" />
+  </clipPath>
+  </defs><g id="figure_1"><rect x="6" y="11" width="240" height="184" fill="#ffffff" /><g id="axes_1">
+   <g id="patch_2">
+    <path d="M 38.16 154.8  L 231.12 154.8  L 231.12 20.88  L 38.16 20.88  z " style="fill: #ffffff" />
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m94da96f5be" d="M 0 0  L 0 2.5  " style="stroke: #2b3945; stroke-width: 0.5" />
+      </defs>
+      <g>
+       <use xlink:href="#m94da96f5be" x="38.16" y="154.8" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #2b3945" x="38.16" y="165.698633" transform="rotate(-0 38.16 165.698633)">20</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m94da96f5be" x="93.291429" y="154.8" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #2b3945" x="93.291429" y="165.698633" transform="rotate(-0 93.291429 165.698633)">40</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m94da96f5be" x="148.422857" y="154.8" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #2b3945" x="148.422857" y="165.698633" transform="rotate(-0 148.422857 165.698633)">60</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m94da96f5be" x="203.554286" y="154.8" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #2b3945" x="203.554286" y="165.698633" transform="rotate(-0 203.554286 165.698633)">80</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 7.2px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #2b3945" x="134.64" y="176.511535" transform="rotate(-0 134.64 176.511535)">UnitPass (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <defs>
+       <path id="m5d238e9e33" d="M 0 0  L -2.5 0  " style="stroke: #2b3945; stroke-width: 0.5" />
+      </defs>
+      <g>
+       <use xlink:href="#m5d238e9e33" x="38.16" y="154.8" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: end; fill: #2b3945" x="32.86" y="157.599316" transform="rotate(-0 32.86 157.599316)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m5d238e9e33" x="38.16" y="110.16" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: end; fill: #2b3945" x="32.86" y="112.959316" transform="rotate(-0 32.86 112.959316)">20</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m5d238e9e33" x="38.16" y="65.52" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: end; fill: #2b3945" x="32.86" y="68.319316" transform="rotate(-0 32.86 68.319316)">40</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m5d238e9e33" x="38.16" y="20.88" style="fill: #2b3945; stroke: #2b3945; stroke-width: 0.5" />
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: end; fill: #2b3945" x="32.86" y="23.679316" transform="rotate(-0 32.86 23.679316)">60</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 7.2px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #2b3945" x="20.216797" y="87.84" transform="rotate(-90 20.216797 87.84)">JointPass (%)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 38.16 154.8  L 38.16 20.88  " style="fill: none; stroke: #707070; stroke-width: 0.55; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="patch_4">
+    <path d="M 38.16 154.8  L 231.12 154.8  " style="fill: none; stroke: #707070; stroke-width: 0.55; stroke-linejoin: miter; stroke-linecap: square" />
+   </g>
+   <g id="patch_5">
+    <path d="M 160.24329 85.779468  Q 169.196723 54.85478 198.278819 45.280884  " clip-path="url(#pa3193c434e)" style="fill: none; opacity: 0.9; stroke: #e64b3c; stroke-linecap: round" />
+    <path d="M 194.35626 44.782451  L 198.278819 45.280884  L 195.41942 48.011954  z " clip-path="url(#pa3193c434e)" style="fill: #e64b3c; opacity: 0.9; stroke: #e64b3c; stroke-linecap: round" />
+   </g>
+   <g id="patch_6">
+    <path d="M 88.922284 128.767245  C 93.174856 91.749266 165.88196 111.029779 172.594697 92.515053  " clip-path="url(#pa3193c434e)" style="fill: none; opacity: 0.9; stroke: #332288; stroke-linecap: round" />
+    <path d="M 169.77966 95.291826  L 172.594697 92.515053  L 172.976059 96.450719  z " clip-path="url(#pa3193c434e)" style="fill: #332288; opacity: 0.9; stroke: #332288; stroke-linecap: round" />
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m6d9fade16e" d="M 0 2.061553  C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738  C 1.844335 1.071141 2.061553 0.54673 2.061553 0  C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738  C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553  C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738  C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0  C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738  C -1.071141 1.844335 -0.54673 2.061553 0 2.061553  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#m6d9fade16e" x="74.1549" y="140.983838" style="fill: #882255; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="mb19c0056bd" d="M 0 2.061553  C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738  C 1.844335 1.071141 2.061553 0.54673 2.061553 0  C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738  C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553  C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738  C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0  C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738  C -1.071141 1.844335 -0.54673 2.061553 0 2.061553  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#mb19c0056bd" x="88.727993" y="132.274096" style="fill: #ddcc77; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m71b7d6e265" d="M 0 2.061553  C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738  C 1.844335 1.071141 2.061553 0.54673 2.061553 0  C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738  C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553  C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738  C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0  C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738  C -1.071141 1.844335 -0.54673 2.061553 0 2.061553  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#m71b7d6e265" x="98.025726" y="131.306347" style="fill: #aa4499; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="md3c6b8e4bc" d="M 0 2.061553  C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738  C 1.844335 1.071141 2.061553 0.54673 2.061553 0  C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738  C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553  C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738  C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0  C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738  C -1.071141 1.844335 -0.54673 2.061553 0 2.061553  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#md3c6b8e4bc" x="100.15438" y="126.199926" style="fill: #117733; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <defs>
+     <path id="mb2d38168be" d="M 0 2.061553  C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738  C 1.844335 1.071141 2.061553 0.54673 2.061553 0  C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738  C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553  C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738  C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0  C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738  C -1.071141 1.844335 -0.54673 2.061553 0 2.061553  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#mb2d38168be" x="100.474746" y="119.219779" style="fill: #999933; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <defs>
+     <path id="m990288e911" d="M 0 2.061553  C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738  C 1.844335 1.071141 2.061553 0.54673 2.061553 0  C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738  C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553  C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738  C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0  C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738  C -1.071141 1.844335 -0.54673 2.061553 0 2.061553  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#m990288e911" x="111.260401" y="130.276827" style="fill: #88ccee; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <defs>
+     <path id="mbbbb9b6900" d="M 0 2.061553  C 0.54673 2.061553 1.071141 1.844335 1.457738 1.457738  C 1.844335 1.071141 2.061553 0.54673 2.061553 0  C 2.061553 -0.54673 1.844335 -1.071141 1.457738 -1.457738  C 1.071141 -1.844335 0.54673 -2.061553 0 -2.061553  C -0.54673 -2.061553 -1.071141 -1.844335 -1.457738 -1.457738  C -1.844335 -1.071141 -2.061553 -0.54673 -2.061553 0  C -2.061553 0.54673 -1.844335 1.071141 -1.457738 1.457738  C -1.071141 1.844335 -0.54673 2.061553 0 2.061553  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#mbbbb9b6900" x="159.343778" y="89.157786" style="fill: #44aa99; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <defs>
+     <path id="m047621da70" d="M 0 -3.937004  L -0.883912 -1.216601  L -3.744313 -1.216601  L -1.4302 0.4647  L -2.314113 3.185103  L -0 1.503802  L 2.314113 3.185103  L 1.4302 0.4647  L 3.744313 -1.216601  L 0.883912 -1.216601  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#m047621da70" x="204.565218" y="43.405904" style="fill: #e64b3c; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="PathCollection_9">
+    <defs>
+     <path id="m7af9facc55" d="M 0 -3.937004  L -0.883912 -1.216601  L -3.744313 -1.216601  L -1.4302 0.4647  L -2.314113 3.185103  L -0 1.503802  L 2.314113 3.185103  L 1.4302 0.4647  L 3.744313 -1.216601  L 0.883912 -1.216601  z " style="stroke: #ffffff; stroke-width: 0.4" />
+    </defs>
+    <g clip-path="url(#pa3193c434e)">
+     <use xlink:href="#m7af9facc55" x="173.496836" y="86.934022" style="fill: #332288; stroke: #ffffff; stroke-width: 0.4" />
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 6.5px; font-family: 'Comic Sans MS'; fill: #d14437" transform="translate(121.469115 49.619898)">UP +16.4 pp</text>
+    <text style="font-size: 6.5px; font-family: 'Comic Sans MS'; fill: #d14437" transform="translate(121.182201 57.77743)">JP +20.5 pp</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.5px; font-family: 'Comic Sans MS'; fill: #332288" transform="translate(187.106321 99.170298)">UP +30.8 pp</text>
+    <text style="font-size: 6.5px; font-family: 'Comic Sans MS'; fill: #332288" transform="translate(187.339915 107.32783)">JP +20.3 pp</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #d14437" x="191.149714" y="34.452178" transform="rotate(-0 191.149714 34.452178)">SITEdit-2.1</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #332288" x="207.689143" y="77.985928" transform="rotate(-0 207.689143 77.985928)">SITEdit-2511</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 122.77271 75.672919  Q 139.417635 81.81041 156.06256 87.947901  " style="fill: none; opacity: 0.7; stroke: #44aa99; stroke-width: 0.45; stroke-linecap: round" />
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.1px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #348376" x="104.317714" y="70.592523" transform="rotate(-0 104.317714 70.592523)">Qwen-Image-2.1</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 74.216852 112.268561  Q 80.444137 120.8537 86.671421 129.438839  " style="fill: none; opacity: 0.7; stroke: #ddcc77; stroke-width: 0.45; stroke-linecap: round" />
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; fill: #807645" transform="translate(43.401183 98.062019)">Qwen-Image-</text>
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; fill: #807645" transform="translate(49.972433 107.261687)">Edit-2511</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 103.430644 92.851553  Q 102.147722 104.295917 100.864801 115.74028  " style="fill: none; opacity: 0.7; stroke: #999933; stroke-width: 0.45; stroke-linecap: round" />
+   </g>
+   <g id="text_17">
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #797928" x="104.317714" y="87.499962" transform="rotate(-0 104.317714 87.499962)">FLUX.3 Klein</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 148.781072 118.089728  Q 126.193582 121.85698 103.606092 125.624233  " style="fill: none; opacity: 0.7; stroke: #117733; stroke-width: 0.45; stroke-linecap: round" />
+   </g>
+   <g id="text_18">
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: start; fill: #117733" x="152.557714" y="117.644541" transform="rotate(-0 152.557714 117.644541)">MIRAGE</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 158.408165 132.69985  Q 136.582468 131.578181 114.756772 130.456512  " style="fill: none; opacity: 0.7; stroke: #88ccee; stroke-width: 0.45; stroke-linecap: round" />
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: start; fill: #527a8f" x="162.205714" y="135.946941" transform="rotate(-0 162.205714 135.946941)">MICE</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #882255" x="57.456" y="150.732281" transform="rotate(-0 57.456 150.732281)">RePlan</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 103.53087 135.432225  Q 102.177433 134.417879 100.823995 133.403534  " style="fill: none; opacity: 0.7; stroke: #aa4499; stroke-width: 0.45; stroke-linecap: round" />
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; fill: #aa4499" transform="translate(106.480636 145.147075)">FLUX.2</text>
+    <text style="font-size: 7px; font-family: 'Comic Sans MS'; fill: #aa4499" transform="translate(105.024854 153.451509)">Klein-9B</text>
+   </g>
+  </g>
+  <g id="text_36">
+   <text style="font-weight: 700; font-size: 8.1px; font-family: 'Comic Sans MS'; text-anchor: middle; fill: #2b3945" x="134.64" y="187.489336" transform="rotate(-0 134.64 187.489336)">Mean UP and JP</text>
+  </g>
+  </g></svg>
